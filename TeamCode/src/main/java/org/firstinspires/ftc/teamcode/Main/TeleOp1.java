@@ -16,6 +16,8 @@ public class TeleOp1 extends OpMode {
     private DcMotorEx RBMotor;
     private DcMotorEx RFMotor;
     private DcMotorEx Potato1;
+    private DcMotorEx Potato4;
+
     private Servo Servo7;
     private Servo Servo8;
 
@@ -38,6 +40,7 @@ public class TeleOp1 extends OpMode {
             RBMotor = hardwareMap.get(DcMotorEx.class, "RB Motor");
             RFMotor = hardwareMap.get(DcMotorEx.class, "RF Motor");
             Potato1 = hardwareMap.get(DcMotorEx.class, "Potato1");
+            Potato4 = hardwareMap.get(DcMotorEx.class, "Potato4");
             Servo7 = hardwareMap.get(Servo.class, "Servo 7");
             Servo8 = hardwareMap.get(Servo.class, "Servo 8");
 
@@ -53,6 +56,7 @@ public class TeleOp1 extends OpMode {
             RBMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             RFMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             Potato1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            Potato4.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
         }
@@ -63,7 +67,7 @@ public class TeleOp1 extends OpMode {
         IntakeLogic ();
         Telemetry();
         ShoterLogic();
-        Reverse_Drive();
+        //Reverse_Drive();
 
 
         }
@@ -93,6 +97,13 @@ public class TeleOp1 extends OpMode {
             Servo7.setPosition(0.5);
             Servo8.setPosition(0.5);
         }
+        if (gamepad1.cross){
+            Potato4.setPower(1);
+        } else if (gamepad1.circle){
+            Potato4.setPower(-1);
+        } else {
+            Potato4.setPower(0);
+        }
 
 
 
@@ -113,39 +124,39 @@ public class TeleOp1 extends OpMode {
         telemetry.update();
     }
 //below is the Code controlling the ability to reverse directions
-    private void Reverse_Drive(){
-        if(ReverseDrive){
-      LeftStickY = -gamepad1.right_stick_y;
-      RightStickY = -gamepad1.left_stick_y;
-      RightStickX = -gamepad1.right_stick_x;
-        }
-        else {
-
-            LeftStickY = gamepad1.left_stick_y;
-            RightStickY = gamepad1.right_stick_y;
-            RightStickX = gamepad1.right_stick_x;
-        }
-        if(gamepad1.circleWasReleased() && !CircleWasPressed){
-            Toggle += 1;
-            CircleWasPressed = true;
-
-        }
-        else {
-            CircleWasPressed = false;
-
-        }
-        if (Toggle == 2){
-            ReverseDrive = true;
-        }
-        else {
-            ReverseDrive = false;
-        }
-        if (Toggle > 2){
-            Toggle = 1;
-        }
-
-
-    }
+//    private void Reverse_Drive(){
+//        if(ReverseDrive){
+//      LeftStickY = -gamepad1.right_stick_y;
+//      RightStickY = -gamepad1.left_stick_y;
+//      RightStickX = -gamepad1.right_stick_x;
+//        }
+//        else {
+//
+//            LeftStickY = gamepad1.left_stick_y;
+//            RightStickY = gamepad1.right_stick_y;
+//            RightStickX = gamepad1.right_stick_x;
+//        }
+//        if(gamepad1.circleWasReleased() && !CircleWasPressed){
+//            Toggle += 1;
+//            CircleWasPressed = true;
+//
+//        }
+//        else {
+//            CircleWasPressed = false;
+//
+//        }
+//        if (Toggle == 2){
+//            ReverseDrive = true;
+//        }
+//        else {
+//            ReverseDrive = false;
+//        }
+//        if (Toggle > 2){
+//            Toggle = 1;
+//        }
+//
+//
+//    }
 
     //Below is the code for controlling the Shooter
     private void ShoterLogic(){

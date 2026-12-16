@@ -57,7 +57,7 @@ public class Hedna_Lesson extends OpMode {
     private final Pose shootpose3 = new Pose(43.710638297872336,99.22336524322542, Math.toRadians(140));
     private PathChain drivetoshooting;
     private PathChain shootpreload;
-    private PathChain xx; //rename the xx just needed to remove source of error -Z
+private PathChain xx; //rename the xx just needed to remove source of error -Z
 
 
 

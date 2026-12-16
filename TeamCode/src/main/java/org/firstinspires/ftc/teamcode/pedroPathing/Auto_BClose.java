@@ -13,8 +13,8 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Autonomous
-public class Auto_BClose extends OpMode {
-    double stateStartTime = 0;
+public class  Auto_BClose extends OpMode {
+    double stateStartTime = 0;      
     private DcMotorEx Potato1;
     private DcMotorEx Potato2;
     private DcMotorEx Potato3;
